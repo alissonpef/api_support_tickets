@@ -1,15 +1,15 @@
 export async function jsonHandler(req, res) {
-    const buffers = []
+  const buffers = [];
 
-    for await (const chunck of req){
-        buffers.push(chunck)
-    }
+  for await (const chunck of req) {
+    buffers.push(chunck);
+  }
 
-    try {
-        req.body = JSON.parse(Buffer.concat(buffers).toString())
-    } catch (error) {
-        req.body = null
-    }
+  try {
+    req.body = JSON.parse(Buffer.concat(buffers).toString());
+  } catch (error) {
+    req.body = null;
+  }
 
-    res.setHeader("Content-Type", "application/json")
+  res.setHeader("Content-Type", "application/json");
 }
