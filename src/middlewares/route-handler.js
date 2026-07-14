@@ -1,6 +1,6 @@
-import { routes } from "../routes/index.js";
-import { Database } from "../database/database.js";
-import { extractQueryParams } from "../utils/extractQueryParams.js";
+import { routes } from '../routes/index.js';
+import { Database } from '../database/database.js';
+import { extractQueryParams } from '../utils/extract-query-params.js';
 
 const database = new Database();
 

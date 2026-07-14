@@ -3,7 +3,7 @@ export function index({ req, res, database }) {
 
   const filters = status ? { status } : null;
 
-  const tickets = database.select("tickets", filters);
+  const tickets = database.select('tickets', filters);
 
   return res.end(JSON.stringify(tickets));
 }

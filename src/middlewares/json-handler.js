@@ -7,9 +7,9 @@ export async function jsonHandler(req, res) {
 
   try {
     req.body = JSON.parse(Buffer.concat(buffers).toString());
-  } catch (error) {
+  } catch {
     req.body = null;
   }
 
-  res.setHeader("Content-Type", "application/json");
+  res.setHeader('Content-Type', 'application/json');
 }

@@ -1,9 +1,9 @@
 export function extractQueryParams(query) {
   return query
     .slice(1)
-    .split("&")
+    .split('&')
     .reduce((queryParams, param) => {
-      const [key, value] = param.split("=");
+      const [key, value] = param.split('=');
 
       queryParams[key] = value;
 

@@ -1,4 +1,4 @@
-import { randomUUID } from "node:crypto";
+import { randomUUID } from 'node:crypto';
 
 // Assim podemos passar de qualquer ordem o req e res
 export function create({ req, res, database }) {
@@ -9,12 +9,12 @@ export function create({ req, res, database }) {
     equipment,
     description,
     user_name,
-    status: "open",
+    status: 'open',
     created_at: new Date(),
     updated_at: new Date(),
   };
 
-  database.insert("tickets", ticket);
+  database.insert('tickets', ticket);
 
   return res.writeHead(201).end(JSON.stringify(ticket));
 }

@@ -1,7 +1,7 @@
-import http from "node:http";
+import http from 'node:http';
 
-import { jsonHandler } from "./middlewares/jsonHandler.js";
-import { routeHandler } from "./middlewares/routeHandler.js";
+import { jsonHandler } from './middlewares/json-handler.js';
+import { routeHandler } from './middlewares/route-handler.js';
 
 async function listener(req, res) {
   await jsonHandler(req, res);
