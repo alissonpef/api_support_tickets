@@ -12,7 +12,7 @@
 <!-- LOGOTIPO DO PROJETO -->
 <br />
 <div align="center">
-  <a href="https://github.com/alissonpef/API-Support-Tickets">
+  <a href="https://github.com/alissonpef/api_support_tickets">
     <img src="assets/logo.png" alt="Logo" width="80" height="80">
   </a>
 
@@ -21,12 +21,12 @@
   <p align="center">
     Uma API RESTful minimalista para gerenciamento de tickets de suporte.
     <br />
-    <a href="https://github.com/alissonpef/API-Support-Tickets"><strong>Explore a documentação »</strong></a>
+    <a href="https://github.com/alissonpef/api_support_tickets"><strong>Explore a documentação »</strong></a>
     <br />
     <br />
-    <a href="https://github.com/alissonpef/API-Support-Tickets/issues/new?labels=bug&template=bug-report---.md">Reportar Bug</a>
+    <a href="https://github.com/alissonpef/api_support_tickets/issues/new?labels=bug&template=bug-report---.md">Reportar Bug</a>
     &middot;
-    <a href="https://github.com/alissonpef/API-Support-Tickets/issues/new?labels=enhancement&template=feature-request---.md">Solicitar Recurso</a>
+    <a href="https://github.com/alissonpef/api_support_tickets/issues/new?labels=enhancement&template=feature-request---.md">Solicitar Recurso</a>
   </p>
 </div>
 
@@ -85,11 +85,11 @@ Para ter uma cópia local rodando e funcionando siga estes passos simples.
 
 1. Clone o repositório
    ```sh
-   git clone https://github.com/alissonpef/API-Support-Tickets.git
+   git clone https://github.com/alissonpef/api_support_tickets.git
    ```
 2. Instale as dependências (para lint e formatação)
    ```sh
-   cd API-Support-Tickets
+   cd api_support_tickets
    npm install
    ```
 3. Inicie o servidor
@@ -138,8 +138,8 @@ Não se esqueça de dar uma estrela ao projeto! Obrigado novamente!
 
 ### Principais contribuidores:
 
-<a href="https://github.com/alissonpef/API-Support-Tickets/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=alissonpef/API-Support-Tickets" alt="imagem contrib.rocks" />
+<a href="https://github.com/alissonpef/api_support_tickets/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=alissonpef/api_support_tickets" alt="imagem contrib.rocks" />
 </a>
 
 <p align="right">(<a href="#readme-top">voltar ao topo</a>)</p>
@@ -158,7 +158,7 @@ Distribuído sob a Licença MIT. Veja `LICENSE` para mais informações.
 
 Alisson Pereira Ferreira - alissonpef@gmail.com - [LinkedIn](https://www.linkedin.com/in/alisson-pereira-ferreira/)
 
-Link do Projeto: [https://github.com/alissonpef/API-Support-Tickets](https://github.com/alissonpef/API-Support-Tickets)
+Link do Projeto: [https://github.com/alissonpef/api_support_tickets](https://github.com/alissonpef/api_support_tickets)
 
 <p align="right">(<a href="#readme-top">voltar ao topo</a>)</p>
 
@@ -168,16 +168,16 @@ Made with ❤️ by **Alisson Pereira**.
 
 <!-- MARKDOWN LINKS & IMAGES -->
 
-[contributors-shield]: https://img.shields.io/github/contributors/alissonpef/API-Support-Tickets.svg?style=for-the-badge
-[contributors-url]: https://github.com/alissonpef/API-Support-Tickets/graphs/contributors
-[forks-shield]: https://img.shields.io/github/forks/alissonpef/API-Support-Tickets.svg?style=for-the-badge
-[forks-url]: https://github.com/alissonpef/API-Support-Tickets/network/members
-[stars-shield]: https://img.shields.io/github/stars/alissonpef/API-Support-Tickets.svg?style=for-the-badge
-[stars-url]: https://github.com/alissonpef/API-Support-Tickets/stargazers
-[issues-shield]: https://img.shields.io/github/issues/alissonpef/API-Support-Tickets.svg?style=for-the-badge
-[issues-url]: https://github.com/alissonpef/API-Support-Tickets/issues
-[license-shield]: https://img.shields.io/github/license/alissonpef/API-Support-Tickets.svg?style=for-the-badge
-[license-url]: https://github.com/alissonpef/API-Support-Tickets/blob/master/LICENSE
+[contributors-shield]: https://img.shields.io/github/contributors/alissonpef/api_support_tickets.svg?style=for-the-badge
+[contributors-url]: https://github.com/alissonpef/api_support_tickets/graphs/contributors
+[forks-shield]: https://img.shields.io/github/forks/alissonpef/api_support_tickets.svg?style=for-the-badge
+[forks-url]: https://github.com/alissonpef/api_support_tickets/network/members
+[stars-shield]: https://img.shields.io/github/stars/alissonpef/api_support_tickets.svg?style=for-the-badge
+[stars-url]: https://github.com/alissonpef/api_support_tickets/stargazers
+[issues-shield]: https://img.shields.io/github/issues/alissonpef/api_support_tickets.svg?style=for-the-badge
+[issues-url]: https://github.com/alissonpef/api_support_tickets/issues
+[license-shield]: https://img.shields.io/github/license/alissonpef/api_support_tickets.svg?style=for-the-badge
+[license-url]: https://github.com/alissonpef/api_support_tickets/blob/master/LICENSE
 [linkedin-shield]: https://img.shields.io/badge/-LinkedIn-black.svg?style=for-the-badge&logo=linkedin&colorB=555
 [linkedin-url]: https://www.linkedin.com/in/alisson-pereira-ferreira/
 [Node.js]: https://img.shields.io/badge/node.js-6DA55F?style=for-the-badge&logo=node.js&logoColor=white
