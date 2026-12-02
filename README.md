@@ -1,172 +1,197 @@
 <a id="readme-top"></a>
 
-<!-- ESCUDOS DO PROJETO -->
+<!-- PROJECT SHIELDS -->
+<div align="center">
 
 [![Contributors][contributors-shield]][contributors-url]
 [![Forks][forks-shield]][forks-url]
 [![Stargazers][stars-shield]][stars-url]
 [![Issues][issues-shield]][issues-url]
-[![MIT License][license-shield]][license-url]
+[![License: MIT][license-shield]][license-url]
 [![LinkedIn][linkedin-shield]][linkedin-url]
 
-<!-- LOGOTIPO DO PROJETO -->
+</div>
+
+<!-- PROJECT HEADER -->
 <br />
 <div align="center">
-  <a href="https://github.com/alissonpef/api_support_tickets">
-    <img src="assets/logo.png" alt="Logo" width="80" height="80">
-  </a>
+  <h1>API Support Tickets</h1>
 
-  <h3 align="center">API Support Tickets</h3>
+  <p>
+    <strong>Zero-dependency Node.js REST API for managing support tickets with JSON file persistence.</strong>
+  </p>
 
-  <p align="center">
-    Uma API RESTful minimalista para gerenciamento de tickets de suporte.
-    <br />
-    <a href="https://github.com/alissonpef/api_support_tickets"><strong>Explore a documentação »</strong></a>
-    <br />
-    <br />
-    <a href="https://github.com/alissonpef/api_support_tickets/issues/new?labels=bug&template=bug-report---.md">Reportar Bug</a>
+  <p>
+    <a href="#about-the-project">About</a>
     &middot;
-    <a href="https://github.com/alissonpef/api_support_tickets/issues/new?labels=enhancement&template=feature-request---.md">Solicitar Recurso</a>
+    <a href="#built-with">Tech Stack</a>
+    &middot;
+    <a href="#getting-started">Getting Started</a>
+    &middot;
+    <a href="#usage">Usage</a>
+    &middot;
+    <a href="#project-structure">Project Structure</a>
   </p>
 </div>
 
-<!-- ÍNDICE -->
+<!-- TABLE OF CONTENTS -->
 <details>
-  <summary>Índice</summary>
+  <summary><strong>Table of Contents</strong></summary>
   <ol>
     <li>
-      <a href="#sobre-o-projeto">Sobre O Projeto</a>
+      <a href="#about-the-project">About The Project</a>
       <ul>
-        <li><a href="#construído-com">Construído Com</a></li>
+        <li><a href="#built-with">Built With</a></li>
       </ul>
     </li>
     <li>
-      <a href="#começando">Começando</a>
+      <a href="#getting-started">Getting Started</a>
       <ul>
-        <li><a href="#pré-requisitos">Pré-requisitos</a></li>
-        <li><a href="#instalação">Instalação</a></li>
+        <li><a href="#prerequisites">Prerequisites</a></li>
+        <li><a href="#installation">Installation</a></li>
       </ul>
     </li>
-    <li><a href="#uso">Uso</a></li>
-    <li><a href="#contribuindo">Contribuindo</a></li>
-    <li><a href="#licença">Licença</a></li>
-    <li><a href="#contato">Contato</a></li>
+    <li><a href="#usage">Usage</a></li>
+    <li><a href="#project-structure">Project Structure</a></li>
+    <li><a href="#contributing">Contributing</a></li>
+    <li><a href="#license">License</a></li>
+    <li><a href="#contact">Contact</a></li>
   </ol>
 </details>
 
-<!-- SOBRE O PROJETO -->
+---
 
-## Sobre O Projeto
+## About The Project
 
-Uma API RESTful minimalista para gerenciamento de tickets de suporte, construída com Node.js usando apenas o módulo nativo `http` (ES Modules). Este repositório é ideal como projeto didático, protótipo ou microserviço local — os dados são persistidos localmente.
+This project implements a RESTful HTTP server for creating, listing, updating, closing, and deleting support tickets using only Node.js built-in modules (`node:http`, `node:fs/promises`, and `node:crypto`).
 
-O objetivo principal é fornecer endpoints simples para criar e listar tickets de suporte. A implementação evita frameworks externos de propósito, para deixar o funcionamento do servidor, roteamento e persistência mais explícitos.
+Incoming requests pass through a JSON body parser middleware and a custom regex-based route matcher that extracts path parameters and query string filters. Ticket records are stored in memory and persisted asynchronously to a local `db.json` file.
 
-<p align="right">(<a href="#readme-top">voltar ao topo</a>)</p>
+### Built With
 
-### Construído Com
+- [![Node.js][nodejs-shield]][nodejs-url]
+- [![JavaScript][javascript-shield]][javascript-url]
+- [![ESLint][eslint-shield]][eslint-url]
+- [![Prettier][prettier-shield]][prettier-url]
 
-- [![Node.js][Node.js]][Node-url]
-- [![JavaScript][JavaScript]][JavaScript-url]
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-<p align="right">(<a href="#readme-top">voltar ao topo</a>)</p>
+---
 
-<!-- COMEÇANDO -->
+## Getting Started
 
-## Começando
+### Prerequisites
 
-Para ter uma cópia local rodando e funcionando siga estes passos simples.
+- Node.js 18+
 
-### Pré-requisitos
-
-- Node.js v18+ (recomendado)
-
-### Instalação
-
-1. Clone o repositório
-   ```sh
-   git clone https://github.com/alissonpef/api_support_tickets.git
-   ```
-2. Instale as dependências (para lint e formatação)
-   ```sh
-   cd api_support_tickets
-   npm install
-   ```
-3. Inicie o servidor
-   ```sh
-   npm run dev
-   ```
-
-O servidor ficará disponível em `http://localhost:3456`.
-
-<p align="right">(<a href="#readme-top">voltar ao topo</a>)</p>
-
-<!-- EXEMPLOS DE USO -->
-
-## Uso
-
-### Criar ticket (POST /tickets)
+### Installation
 
 ```bash
-curl -X POST http://localhost:3456/tickets \
-  -H 'Content-Type: application/json' \
-  -d '{"equipment":"Computador","description":"Não liga","user_name":"Alisson"}'
+git clone https://github.com/alissonpef/api_support_tickets.git
+cd api_support_tickets
+
+# Install dev dependencies (ESLint and Prettier)
+npm install
 ```
 
-### Listar tickets abertos (GET /tickets)
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+---
+
+## Usage
 
 ```bash
-curl 'http://localhost:3456/tickets?status=open'
+# Run the server in watch mode (port 3456)
+npm run dev
+
+# Lint check
+npm run lint
+
+# Format code
+npm run format
 ```
 
-<p align="right">(<a href="#readme-top">voltar ao topo</a>)</p>
+### Endpoints
 
-<!-- CONTRIBUINDO -->
+| Method | Route | Description |
+| :--- | :--- | :--- |
+| `POST` | `/tickets` | Create a new support ticket |
+| `GET` | `/tickets` | List tickets (supports optional `?status=` query filter) |
+| `PUT` | `/tickets/:id` | Update a ticket's equipment or description |
+| `PATCH` | `/tickets/:id/close` | Mark a ticket as closed with an optional solution |
+| `DELETE` | `/tickets/:id` | Remove a ticket by ID |
 
-## Contribuindo
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-As contribuições são o que tornam a comunidade open source um lugar tão incrível para aprender, inspirar e criar. Qualquer contribuição que você fizer será **muito apreciada**.
+---
 
-Se você tiver alguma sugestão que tornaria isso melhor, por favor faça o fork do repositório e crie um pull request. Você também pode simplesmente abrir uma issue com a tag "enhancement".
-Não se esqueça de dar uma estrela ao projeto! Obrigado novamente!
+## Project Structure
 
-1. Faça o Fork do Projeto
-2. Crie a sua Branch de Funcionalidade (`git checkout -b feature/FuncionalidadeIncrivel`)
-3. Commit suas Mudanças (`git commit -m 'Adicione alguma FuncionalidadeIncrivel'`)
-4. Faça o Push para a Branch (`git push origin feature/FuncionalidadeIncrivel`)
-5. Abra um Pull Request
+```text
+├── assets/                     # Project logo
+├── src/
+│   ├── controllers/tickets/    # Route handlers (create, index, update, update-status, remove)
+│   ├── database/               # JSON file persistence layer
+│   ├── middlewares/            # JSON body parser and route dispatcher
+│   ├── routes/                 # Route definitions and path matching
+│   ├── utils/                  # Query string and route parameter parsers
+│   └── server.js               # HTTP server entrypoint (port 3456)
+├── eslint.config.js            # ESLint configuration
+├── LICENSE                     # MIT License
+├── package.json                # Project metadata and scripts
+└── README.md                   # Project documentation
+```
 
-### Principais contribuidores:
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+---
+
+## Contributing
+
+Contributions are welcome. Follow the workflow below:
+
+1. Fork the project
+2. Create your feature branch (`git checkout -b feature/your-feature`)
+3. Run tests and linter checks to ensure everything passes
+4. Commit your changes (`git commit -m 'feat: add xyz support'`)
+5. Push to the branch (`git push origin feature/your-feature`)
+6. Open a **Pull Request**
+
+### Contributors
 
 <a href="https://github.com/alissonpef/api_support_tickets/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=alissonpef/api_support_tickets" alt="imagem contrib.rocks" />
+  <img src="https://contrib.rocks/image?repo=alissonpef/api_support_tickets" alt="Project Contributors" />
 </a>
 
-<p align="right">(<a href="#readme-top">voltar ao topo</a>)</p>
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-<!-- LICENÇA -->
+---
 
-## Licença
+## License
 
-Distribuído sob a Licença MIT. Veja `LICENSE` para mais informações.
+Distributed under the **MIT** License. See [`LICENSE`](LICENSE) for more information.
 
-<p align="right">(<a href="#readme-top">voltar ao topo</a>)</p>
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-<!-- CONTATO -->
+---
 
-## Contato
+## Contact
 
-Alisson Pereira Ferreira - alissonpef@gmail.com - [LinkedIn](https://www.linkedin.com/in/alisson-pereira-ferreira/)
+**Álisson Pereira Ferreira**
 
-Link do Projeto: [https://github.com/alissonpef/api_support_tickets](https://github.com/alissonpef/api_support_tickets)
+- Email: [alissonpef@gmail.com](mailto:alissonpef@gmail.com)
+- LinkedIn: [linkedin.com/in/alisson-pereira-ferreira](https://www.linkedin.com/in/alisson-pereira-ferreira/)
+- GitHub: [@alissonpef](https://github.com/alissonpef)
 
-<p align="right">(<a href="#readme-top">voltar ao topo</a>)</p>
+Repository: [https://github.com/alissonpef/api_support_tickets](https://github.com/alissonpef/api_support_tickets)
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ---
 
 Made with ❤️ by **Alisson Pereira**.
 
-<!-- MARKDOWN LINKS & IMAGES -->
+<!-- MARKDOWN SHIELDS & URL REFERENCES -->
 
 [contributors-shield]: https://img.shields.io/github/contributors/alissonpef/api_support_tickets.svg?style=for-the-badge
 [contributors-url]: https://github.com/alissonpef/api_support_tickets/graphs/contributors
@@ -176,11 +201,15 @@ Made with ❤️ by **Alisson Pereira**.
 [stars-url]: https://github.com/alissonpef/api_support_tickets/stargazers
 [issues-shield]: https://img.shields.io/github/issues/alissonpef/api_support_tickets.svg?style=for-the-badge
 [issues-url]: https://github.com/alissonpef/api_support_tickets/issues
-[license-shield]: https://img.shields.io/github/license/alissonpef/api_support_tickets.svg?style=for-the-badge
-[license-url]: https://github.com/alissonpef/api_support_tickets/blob/master/LICENSE
+[license-shield]: https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge
+[license-url]: LICENSE
 [linkedin-shield]: https://img.shields.io/badge/-LinkedIn-black.svg?style=for-the-badge&logo=linkedin&colorB=555
 [linkedin-url]: https://www.linkedin.com/in/alisson-pereira-ferreira/
-[Node.js]: https://img.shields.io/badge/node.js-6DA55F?style=for-the-badge&logo=node.js&logoColor=white
-[Node-url]: https://nodejs.org/
-[JavaScript]: https://img.shields.io/badge/javascript-%23323330.svg?style=for-the-badge&logo=javascript&logoColor=%23F7DF1E
-[JavaScript-url]: https://developer.mozilla.org/en-US/docs/Web/JavaScript
+[nodejs-shield]: https://img.shields.io/badge/Node.js-18+-339933?style=for-the-badge&logo=nodedotjs&logoColor=white
+[nodejs-url]: https://nodejs.org/
+[javascript-shield]: https://img.shields.io/badge/JavaScript-ESM-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black
+[javascript-url]: https://developer.mozilla.org/en-US/docs/Web/JavaScript
+[eslint-shield]: https://img.shields.io/badge/Linter-ESLint-4B32C3?style=for-the-badge&logo=eslint&logoColor=white
+[eslint-url]: https://eslint.org/
+[prettier-shield]: https://img.shields.io/badge/Formatter-Prettier-F7B93E?style=for-the-badge&logo=prettier&logoColor=black
+[prettier-url]: https://prettier.io/
